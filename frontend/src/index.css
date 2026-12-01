@@ -11,8 +11,8 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -114,14 +114,15 @@ code {
   background: #100b10;
   border-top: 2px solid #ff69b4;
   padding-block: 14px;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
 }
 
 .pink-ticker__track {
   width: max-content;
-  min-width: 100%;
   white-space: nowrap;
-  text-align: right;
-  animation: pink-scroll 12s linear infinite;
+  animation: pink-scroll 14s linear infinite;
 }
 
 .pink-ticker__track span {
@@ -136,8 +137,9 @@ code {
 }
 
 @keyframes pink-scroll {
-  from { transform: translateX(100%); }
-  to { transform: translateX(-100%); }
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-100%); }
+  50.01% { transform: translateX(100vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {
