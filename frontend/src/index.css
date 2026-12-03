@@ -137,9 +137,16 @@ code {
 }
 
 @keyframes pink-scroll {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-100%); }
-  50.01% { transform: translateX(100vw); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-100%);
+  }
+  50.01% {
+    transform: translateX(100vw);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
